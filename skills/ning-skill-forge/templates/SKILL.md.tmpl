@@ -1,0 +1,57 @@
+---
+name: {skill-name}
+description: >-
+  {Segment 1: what it does. One sentence, verb first, naming the artifact.}
+  Use when {Segment 2: 3-5 concrete situations}.
+  触发词：{Chinese trigger phrases as the user actually types them, separated by 、}。
+  Not for {Segment 4: the 2-4 nearest neighbours most likely to misfire}.
+---
+
+> Generated from SKILL.zh.md. Do not edit directly.
+
+# {skill-name}
+
+## 0 Hard rules
+
+1. {constraint whose violation means rework}
+2. {constraint 2}
+3. {constraint 3}
+
+> Three at most. More than that and none of them hold.
+
+## 1 Routing
+
+| Situation | What the user said | Go to |
+|---|---|---|
+| {A} | {verbatim} | §2 |
+| {B} | {verbatim} | §3 |
+
+If you cannot tell, ask one question — only one.
+
+## 2 {Main flow}
+
+### 2.1 {Step one}
+
+{What to do. State the decision criterion; never write "judge by the situation".}
+
+### 2.2 {Step two}
+
+{...}
+
+Details in `references/{file}.md`.
+
+## 3 {Branch flow}
+
+{...}
+
+## 4 Self-check before delivery
+
+```bash
+python {validator path} {target}
+```
+
+## 5 What this skill does not do
+
+- {boundary 1}
+- {boundary 2}
+- Delete any file automatically (AGENTS.md §5 hard constraint)

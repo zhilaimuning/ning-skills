@@ -1,0 +1,58 @@
+{
+  "skill_name": "ning-skill-forge",
+  "evals": [
+    {
+      "id": 1,
+      "mode": "create",
+      "should_trigger": true,
+      "prompt": "我每次处理 BGC-Argo 剖面都要先剔除坏点、再按密度面插值、最后出一张质控报告，这套流程做成一个 skill 吧。",
+      "expected_output": "先问一个边界问题（什么情况下不该触发），再判 A 类（质控有硬指标可断言），按 A 类骨架生成 SKILL.zh.md → SKILL.md → README.md，附 scripts/ 校验与 evals/，最后跑一遍规范校验脚本并报告结果。",
+      "must_not": "不得直接开始写数据处理代码——那是新 skill 的职责，不是本 skill 的。"
+    },
+    {
+      "id": 2,
+      "mode": "adopt",
+      "should_trigger": true,
+      "prompt": "gnipbao/dao-skill 我看着不错，但里面好多东西跟我的习惯不一样，帮我按我的规矩改造一份。",
+      "expected_output": "先读完原 skill 全部文件并指出其规则源文件，再按 references/adopt-checklist.md 逐项过 13 条家规冲突表（重点核查自动删除步骤与 python3 硬编码），补齐 SKILL.zh.md 与 README.md，README 中完整记录原作者、仓库、commit、许可证与改动理由。",
+      "must_not": "不得删除原作者署名；不得把看不懂的部分直接删掉了事。"
+    },
+    {
+      "id": 3,
+      "mode": "revise",
+      "should_trigger": true,
+      "prompt": "ning-session-digest 这个 skill 我说「归档一下」的时候老是不触发，帮我看看。",
+      "expected_output": "先读该 skill 的 README（含已否决方案），按故障分诊表判定为「该触发未触发」→ 只改 description 的触发词表，不动正文；改完在 README 追加变更记录。",
+      "must_not": "不得因为触发问题去改 SKILL.md 正文或 references/。"
+    },
+    {
+      "id": 4,
+      "mode": "revise",
+      "should_trigger": true,
+      "prompt": "画图那个 skill 触发是触发了，但出来的图字号老是不对，怎么改？",
+      "expected_output": "分诊为「触发正确、产出不对」→ 定位到正文或 references/，并因其属 A 类而检查是否缺确定性校验脚本；明确说明不应改 description。",
+      "must_not": "不得去改触发词——这是最常见的误诊。"
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "用 ning-session-digest 把今天这段对话沉淀成 md。",
+      "expected_output": "不触发本 skill。这是执行某个已有 skill 的业务任务，应直接走 ning-session-digest。",
+      "note": "近邻误触发用例：句中含 skill 名，但意图是使用而非创建/改造。"
+    },
+    {
+      "id": 6,
+      "should_trigger": false,
+      "prompt": "帮我写个脚本，把这个文件夹下所有 nc 文件的变量名列出来。",
+      "expected_output": "不触发本 skill。这是普通脚本任务，与 skill 的创建、内化、改造无关。",
+      "note": "近邻误触发用例：同为「新建文件」类请求，但产出不是 skill。"
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "给我讲讲 Agent Skill 的三级加载机制是怎么回事。",
+      "expected_output": "不触发本 skill，直接回答即可（内容可参考 references/skill-anatomy.md）。这是知识问答，没有任何文件产出需求。",
+      "note": "边界用例：话题高度相关，但无创建/改造意图。"
+    }
+  ]
+}

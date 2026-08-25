@@ -1,0 +1,20 @@
+# 运行产物（可能含第三方版权素材，绝不入库）
+*_Result/
+_work/
+*.m4a
+*.mp3
+*.mp4
+*.wav
+
+# 编辑器与本地工具
+.obsidian/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 本地覆盖
+*.local
+.env

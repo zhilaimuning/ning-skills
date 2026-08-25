@@ -1,0 +1,35 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 校验脚本只用标准库，无需安装依赖
+      - name: 校验全部 skill 是否符合家规
+        run: |
+          python "skills/ning-skill-forge/scripts/01_01_01_技能规范校验_260823.py"
+
+      # 兜底：确保运行产物与媒体文件没有混进仓库
+      - name: 检查是否混入运行产物或媒体文件
+        run: |
+          FOUND=$(find . -path ./.git -prune -o \
+            \( -name "*.m4a" -o -name "*.mp3" -o -name "*.mp4" -o -name "*.wav" \
+               -o -name "_work" -o -name "*_Result" \) -print)
+          if [ -n "$FOUND" ]; then
+            echo "发现不应入库的文件或目录："
+            echo "$FOUND"
+            exit 1
+          fi
+          echo "ok 未发现运行产物或媒体文件"
