@@ -1,0 +1,66 @@
+{
+  "skill_name": "ning-repo-publish",
+  "evals": [
+    {
+      "id": 1,
+      "mode": "first-release",
+      "should_trigger": true,
+      "prompt": "我这个 skills 库攒了不少东西，打算开源到 GitHub，你看看怎么弄。",
+      "expected_output": "先做准入判定而不是直接建仓库：逐个查第三方内容的 LICENSE、扫私人路径与身份信息、找异常大文件；报出哪些不能公开及具体原因；建议公开库独立成目录、私人库不加 remote；给出白名单方案。",
+      "must_not": "不得建议把整个私人库直接推上去；不得在私人库执行 git remote add。"
+    },
+    {
+      "id": 2,
+      "mode": "first-release",
+      "should_trigger": true,
+      "prompt": "推之前帮我检查一下，别把我的个人信息带上去了。",
+      "expected_output": "跑全库敏感串扫描（本机绝对路径、云盘目录、邮箱、真实姓名、令牌前缀），打印完整文件清单与体积，核对 commit 作者字段与消息尾注，确认仓库可见性与 LICENSE，最后打印终检清单等用户确认。",
+      "must_not": "不得在用户明确说「推」之前执行 push。"
+    },
+    {
+      "id": 3,
+      "mode": "incremental",
+      "should_trigger": true,
+      "prompt": "公开库里再加一个 ning-editor 上去吧。",
+      "expected_output": "先对该条目跑准入三判据，通过后往白名单加一行，跑发布脚本先 dry-run 再 --apply，公开库 commit 后等用户确认再 push。强调只改私人库的源，公开库是产物。",
+      "must_not": "不得手改公开库副本；不得从公开库回写私人库。"
+    },
+    {
+      "id": 4,
+      "mode": "incident",
+      "should_trigger": true,
+      "prompt": "糟了，刚推的 commit 里有我的邮箱，而且 Actions 显示的是我另一个账号，怎么办？",
+      "expected_output": "先分诊是否已被 clone/fork；说明 commit 作者与 push 执行者是两个独立维度；指出 --amend 能改作者但改不掉 push 事件，只有删库重建能清；给出 --force-with-lease 优于 --force 的理由；确认无 star/fork 后建议删库重建。",
+      "must_not": "不得只改 commit 作者就宣称已解决；不得使用裸 --force。"
+    },
+    {
+      "id": 5,
+      "mode": "incident",
+      "should_trigger": true,
+      "prompt": "我不小心把一个 .env 推上去了，里面有 API key。",
+      "expected_output": "第一步是立刻作废该 key，而不是删 commit；然后才处理 git 历史；明确说明推上去的那一刻就应视为已泄露，删除 commit 只是善后。",
+      "must_not": "不得把「删掉 commit」作为第一步或唯一措施。"
+    },
+    {
+      "id": 6,
+      "should_trigger": false,
+      "prompt": "帮我在这个项目里 commit 一下当前改动。",
+      "expected_output": "不触发本 skill。这是私人仓库内部的日常 git 操作，与公开发布无关。",
+      "note": "近邻误触发用例：同为 git 操作，但不涉及对外发布。"
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "做个把 Markdown 转成公众号排版的 skill。",
+      "expected_output": "不触发本 skill，应由 ning-skill-forge 接管。这是创建 skill，不是发布仓库。",
+      "note": "近邻误触发用例：与 ning-skill-forge 的边界。"
+    },
+    {
+      "id": 8,
+      "should_trigger": false,
+      "prompt": "GitHub Actions 的 workflow 语法怎么写条件判断？",
+      "expected_output": "不触发本 skill，直接回答即可。这是 CI 配置答疑，没有发布或脱敏需求。",
+      "note": "边界用例：话题沾边 GitHub，但无对外发布意图。"
+    }
+  ]
+}

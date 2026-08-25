@@ -11,11 +11,13 @@
 # ------------------------------------------------------------
 
 ning-skill-forge
+ning-repo-publish
 
 # --- 待补齐三件套后再放开 ---
 # ning-research-plot-standard   缺 SKILL.zh.md、README 九节，SKILL.md 中文占比 55.6%
 # ning-session-digest           同上
-# ning-wechat-richtext          校验 PASS，等作者决定
+# ning-editor                   新增，尚未校验
+# ning-towechat                 新增，尚未校验
 
 # --- 永不公开 ---
 # ning-video-transcript         含 30 MB 第三方讲座音频与完整转录文稿

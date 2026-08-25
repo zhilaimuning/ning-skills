@@ -59,6 +59,7 @@ python scripts/install.py --target ~/my-skills  # 装到自定义目录
 | skill | 类型 | 作用 |
 |---|---|---|
 | [`ning-skill-forge`](skills/ning-skill-forge) | A 规范型 | 新建 / 内化 / 改造 Agent Skill 的固定家规，含 14 项自动校验与七条交付标准 |
+| [`ning-repo-publish`](skills/ning-repo-publish) | A 规范型 | 把私人仓库内容安全发布到公开 GitHub：白名单准入、发布时脱敏、身份分离、推送前终检 |
 
 > 本仓库是**展示库**，按白名单准入，不是作者全部 skill 的镜像。
 > 白名单见 [`publish-whitelist.txt`](publish-whitelist.txt)。
